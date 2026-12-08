@@ -24,6 +24,30 @@
           "value": "四个同阶完全图的无交并给出的比值趋于 $1/4$。本题询问有限简单图能否取得更大的归一化第四大邻接特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Order four is admissible. The target permits disconnected graphs, repeated eigenvalues, negative eigenvalues and the edgeless graph.",
+        "correspondence": {
+          "conclusion": "The proposition to decide is c₄ = 1/4.",
+          "correspondence": "Every finite graph of order n has a labeling by Fin n. Adjacency matrices under relabeling are permutation-similar. Hermitian eigenvalues₀ gives all characteristic roots in descending order, and index 3 gives λ₄. The set in nikiforovC4 takes exactly those ratios.",
+          "definitions": "λ₄ is the fourth largest eigenvalue of the real adjacency matrix, counting multiplicity. c₄ is the supremum of the ratio of λ₄ to graph order.",
+          "hypotheses": "The supremum uses all finite simple graphs of every integer order n ≥ 4.",
+          "reviewer": "site-review-XOMeHpoFmoebbcX10oNwep-jPjqRWUQ4kdeWSP19338",
+          "scope": "Question 2.12 fixes the fourth largest adjacency eigenvalue. Question 2.11 fixes the third, Problem 2.1 requests general finite-order extrema, and the other same-paper entries address singular values, sign matrices or spectral sums.",
+          "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1, §2.2 Question 2.12, printed and PDF p. 6, asks whether c₄ = 1/4. The definitions are in §2, pp. 3–4."
+        },
+        "dependencies": "Nikiforov §2, pp. 3–4, and §2.2, p. 6. The frozen target compiles under the repository-pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "SimpleGraph (Fin n) includes all finite simple graphs of order n up to relabeling, and sSup takes the resulting set of real ratios.",
+        "evidence": {
+          "audit_sha256": "b65438cfb2bd8e0a42ed5798b8a5dc84104462c31128839d42ff958bbd53f0a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60776cd5214bf7c0a4604deafe3ccbb0a316f82415e77dcdd311a31bf1866125"
+        },
+        "nonvacuity": "An edgeless graph contributes zero. Theorem 2.6 gives a uniform upper bound. Linz’s 60-vertex example already yields a ratio strictly above 1/4.",
+        "preparer": "site-publication-a2d919207eadcb64a559026a5000404018eb9f77",
+        "reviewer": "site-review-XOMeHpoFmoebbcX10oNwep-jPjqRWUQ4kdeWSP19338",
+        "source_sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d",
+        "target_digest": "05c76a8da9de6c32f91809ce9571fc7850ded99f25760af9f751f6ae1dec0c2a"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "a2d919207eadcb64a559026a5000404018eb9f77",
         "sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05c76a8da9de6c32f91809ce9571fc7850ded99f25760af9f751f6ae1dec0c2a"
     }
   }
