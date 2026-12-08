@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "over all finite simple graphs $G$ on $n\\ge 4$ vertices",
+      "id": "graph-domain",
+      "lean_fragment": "∃ (n : ℕ) (hn : 4 ≤ n) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eigenvalues $\\lambda_1(G)\\ge\\cdots\\ge\\lambda_n(G)$ of the real adjacency matrix are ordered by their signed values and counted with multiplicity.",
+      "id": "fourth-adjacency-eigenvalue",
+      "lean_fragment": "let hA : (G.adjMatrix ℝ).IsHermitian :=\n    Matrix.isHermitian_iff_isSymm.mpr (G.isSymm_adjMatrix (α := ℝ))\n  exact hA.eigenvalues₀ ⟨3, by rw [Fintype.card_fin]; exact Nat.lt_of_succ_le hn⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_4$ be the supremum of $\\lambda_4(G)/n$",
+      "id": "normalized-supremum",
+      "lean_fragment": "sSup {x : ℝ | ∃ (n : ℕ) (hn : 4 ≤ n) (G : SimpleGraph (Fin n)),\n    x = nikiforovFourthEigenvalue hn G / (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $c_4=1/4$?",
+      "id": "equality-question",
+      "lean_fragment": "def wishpool_target_prop : Prop := nikiforovC4 = (1 : ℝ) / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2d919207eadcb64a559026a5000404018eb9f77",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target defines the fourth largest signed adjacency eigenvalue with multiplicity and takes its real normalized supremum over all graph orders at least four.",
+      "credit": "Vladimir Nikiforov posed Question 2.12 in arXiv:1502.00359v1, §2.2, p. 6. His introduction credits Yuan Hong for the broader eigenvalue extremum question. William Linz refuted the equality by a closed blow-up in arXiv:2304.12324v2, Theorem 2. Varun Sivashankar, Quanyu Tang, and Tanay Wakhare gave the matching upper bound in arXiv:2608.02429v1, Theorem 2.1.",
+      "motivation": "Four equal cliques give normalized fourth adjacency eigenvalues tending to 1/4. Nikiforov asks whether this value is the supremum over all finite simple graphs.",
+      "statement": "Let $c_4$ be the supremum of $\\lambda_4(G)/n$ over all finite simple graphs $G$ on $n\\ge 4$ vertices. Is $c_4=1/4$?",
+      "title": "Nikiforov’s Question 2.12 on the fourth largest adjacency eigenvalue"
+    },
+    "zh": {
+      "contribution": "冻结目标按带符号的实数值排序并按重数计入，取第四大邻接特征值，再对所有至少四阶的有限简单图取归一化比值的实数上确界。",
+      "credit": "弗拉基米尔·尼基福罗夫在 arXiv:1502.00359v1 第 2.2 节第 6 页提出第 2.12 问，并在引言中将更一般的特征值极值问题归于洪元。William Linz 在 arXiv:2304.12324v2 定理 2 用闭吹胀否定等式。Varun Sivashankar、Quanyu Tang 和 Tanay Wakhare 在 arXiv:2608.02429v1 定理 2.1 给出匹配上界。",
+      "motivation": "四个同阶完全图的无交并给出的归一化第四大邻接特征值趋于 1/4。尼基福罗夫询问这是否为所有有限简单图上的上确界。",
+      "statement": "令 $c_4$ 为所有有 $n\\ge 4$ 个顶点的有限简单图 $G$ 的 $\\lambda_4(G)/n$ 的上确界。是否有 $c_4=1/4$？",
+      "title": "尼基福罗夫关于图的第四大邻接特征值的问题 2.12"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232743-6C63-NikiforovQuestion212FourthAdjacencyEigenvalue",
+  "review_scope": {
+    "boundary_cases": "Order four is admissible. The target permits disconnected graphs, repeated eigenvalues, negative eigenvalues and the edgeless graph.",
+    "correspondence": {
+      "conclusion": "The proposition to decide is c₄ = 1/4.",
+      "correspondence": "Every finite graph of order n has a labeling by Fin n. Adjacency matrices under relabeling are permutation-similar. Hermitian eigenvalues₀ gives all characteristic roots in descending order, and index 3 gives λ₄. The set in nikiforovC4 takes exactly those ratios.",
+      "definitions": "λ₄ is the fourth largest eigenvalue of the real adjacency matrix, counting multiplicity. c₄ is the supremum of the ratio of λ₄ to graph order.",
+      "hypotheses": "The supremum uses all finite simple graphs of every integer order n ≥ 4.",
+      "reviewer": "site-review-XOMeHpoFmoebbcX10oNwep-jPjqRWUQ4kdeWSP19338",
+      "scope": "Question 2.12 fixes the fourth largest adjacency eigenvalue. Question 2.11 fixes the third, Problem 2.1 requests general finite-order extrema, and the other same-paper entries address singular values, sign matrices or spectral sums.",
+      "source_statement": "Vladimir Nikiforov, Extrema of graph eigenvalues, arXiv:1502.00359v1, §2.2 Question 2.12, printed and PDF p. 6, asks whether c₄ = 1/4. The definitions are in §2, pp. 3–4."
+    },
+    "dependencies": "Nikiforov §2, pp. 3–4, and §2.2, p. 6. The frozen target compiles under the repository-pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "SimpleGraph (Fin n) includes all finite simple graphs of order n up to relabeling, and sSup takes the resulting set of real ratios.",
+    "nonvacuity": "An edgeless graph contributes zero. Theorem 2.6 gives a uniform upper bound. Linz’s 60-vertex example already yields a ratio strictly above 1/4.",
+    "preparer": "site-publication-a2d919207eadcb64a559026a5000404018eb9f77",
+    "reviewer": "site-review-XOMeHpoFmoebbcX10oNwep-jPjqRWUQ4kdeWSP19338",
+    "source_sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d",
+    "target_digest": "05c76a8da9de6c32f91809ce9571fc7850ded99f25760af9f751f6ae1dec0c2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "arXiv:1502.00359v1, §2.2, Question 2.12, printed and PDF p. 6. Section 2, pp. 3–4, defines λₖ(G) and cₖ.",
+    "path": "README.md",
+    "prior_credit": "Vladimir Nikiforov posed Question 2.12 in 2015. William Linz (2023), Theorem 2, refuted the proposed equality with the lower bound c₄ ≥ (1+√5)/12 > 1/4. Varun Sivashankar, Quanyu Tang, and Tanay Wakhare (2026), Theorem 2.1 at k=4, gave the matching upper bound c₄ ≤ (1+√5)/12 and identified the sharp cases in §5.1.",
+    "revision": "a2d919207eadcb64a559026a5000404018eb9f77",
+    "sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d"
+  },
+  "source_digest": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d",
+  "sources": {
+    "README.md": {
+      "sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Star.Real\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\n/-- The fourth adjacency eigenvalue in decreasing algebraic order, with multiplicity. -/\nnoncomputable def nikiforovFourthEigenvalue {n : ℕ} (hn : 4 ≤ n)\n    (G : SimpleGraph (Fin n)) : ℝ := by\n  classical\n  let hA : (G.adjMatrix ℝ).IsHermitian :=\n    Matrix.isHermitian_iff_isSymm.mpr (G.isSymm_adjMatrix (α := ℝ))\n  exact hA.eigenvalues₀ ⟨3, by rw [Fintype.card_fin]; exact Nat.lt_of_succ_le hn⟩\n\n/-- Nikiforov's normalized supremum for the fourth largest adjacency eigenvalue. -/\nnoncomputable def nikiforovC4 : ℝ :=\n  sSup {x : ℝ | ∃ (n : ℕ) (hn : 4 ≤ n) (G : SimpleGraph (Fin n)),\n    x = nikiforovFourthEigenvalue hn G / (n : ℝ)}\n\n/-- Question 2.12 of Vladimir Nikiforov's “Extrema of graph eigenvalues”. -/\ndef wishpool_target_prop : Prop := nikiforovC4 = (1 : ℝ) / 4\n",
+    "state": "preparing",
+    "target_digest": "05c76a8da9de6c32f91809ce9571fc7850ded99f25760af9f751f6ae1dec0c2a"
+  },
+  "target_id": "proposition"
+}

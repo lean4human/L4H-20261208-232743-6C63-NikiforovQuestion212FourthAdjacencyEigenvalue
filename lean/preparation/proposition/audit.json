@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order four is included and disconnected, complete and edgeless graphs are allowed.",
+      "clause": "graph-domain",
+      "conclusion": "Every admissible graph contributes one normalized eigenvalue and relabeling preserves the contribution.",
+      "definitions": "SimpleGraph represents a symmetric irreflexive adjacency relation. Any graph of order n can be labeled by Fin n.",
+      "dependencies": "Nikiforov §2 defines the graph order and range n ≥ k. Mathlib SimpleGraph gives undirected loopless graphs.",
+      "hypotheses": "The lower bound n ≥ 4 ensures that the fourth eigenvalue exists.",
+      "nonvacuity": "The edgeless graph on Fin 4 is an admissible graph.",
+      "quantifiers": "Every natural order n ≥ 4 and every simple graph on Fin n enter the supremum.",
+      "scope_and_credit": "Question 2.12 takes k = 4 in the supremum over all graphs. The introduction discusses Powers’s separate connected finite-order inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or negative values are counted. At n = 4, the value is the smallest adjacency eigenvalue.",
+      "clause": "fourth-adjacency-eigenvalue",
+      "conclusion": "eigenvalues₀ at index 3 is λ₄(G).",
+      "definitions": "G.adjMatrix ℝ is real symmetric and hence Hermitian. eigenvalues₀ lists the characteristic polynomial roots in decreasing algebraic order with multiplicity.",
+      "dependencies": "Nikiforov §2, p. 3. Mathlib eigenvalues₀_antitone and sort_roots_charpoly_eq_eigenvalues₀ at the pinned Mathlib commit.",
+      "hypotheses": "n ≥ 4 gives 3 < n, so zero-based index 3 is valid.",
+      "nonvacuity": "For the edgeless graph, all four eigenvalues at n = 4 are zero.",
+      "quantifiers": "For every n ≥ 4 and G, compute the fourth entry of its real adjacency spectrum.",
+      "scope_and_credit": "The unstarred λ in Nikiforov’s definition uses signed adjacency eigenvalues. His starred values are singular values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order four contributes. Ratios below zero remain in the set.",
+      "clause": "normalized-supremum",
+      "conclusion": "The supremum is the c₄ defined just before Theorem 2.5.",
+      "definitions": "nikiforovC4 is the real supremum of this set. It casts n to ℝ before taking the ratio.",
+      "dependencies": "Nikiforov §2, p. 4, defines c₄. Theorems 2.5 and 2.6 identify the limit and provide a bound.",
+      "hypotheses": "Each denominator is positive. The set is nonempty and bounded above.",
+      "nonvacuity": "The edgeless graph gives zero and Theorem 2.6 gives the uniform bound 1/(2√3).",
+      "quantifiers": "The set includes each value λ₄(G)/n for every order n ≥ 4 and every graph of that order.",
+      "scope_and_credit": "Theorem 2.5 permits the normalized asymptotic reading. The frozen target uses the original supremum definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Question 2.11 treats index three. Theorem 2.10 gives bounds starting at index five.",
+      "clause": "equality-question",
+      "conclusion": "The asserted equality is c₄ = 1/4.",
+      "definitions": "wishpool_target_prop states the positive equality with rational value 1/4 interpreted in ℝ.",
+      "dependencies": "Nikiforov §2.2, p. 6. Linz arXiv:2304.12324v2 Theorem 2 and Sivashankar–Tang–Wakhare arXiv:2608.02429v1 Theorem 2.1.",
+      "hypotheses": "The graph and order restrictions are those in the definition of c₄.",
+      "nonvacuity": "Four equal cliques approach 1/4. Linz’s closed 5-blow-up of the icosahedral graph gives (5√5 + 4)/60 > 1/4.",
+      "quantifiers": "Question 2.12 asks for the truth of a single real equality at k = 4.",
+      "scope_and_credit": "Vladimir Nikiforov posed this normalized question in 2015. William Linz refuted it in 2023. Varun Sivashankar, Quanyu Tang, and Tanay Wakhare supplied the matching upper bound in 2026.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60776cd5214bf7c0a4604deafe3ccbb0a316f82415e77dcdd311a31bf1866125",
+  "repository": "lean4human/L4H-20261208-232743-6C63-NikiforovQuestion212FourthAdjacencyEigenvalue",
+  "reviewer_operation": "site-review-XOMeHpoFmoebbcX10oNwep-jPjqRWUQ4kdeWSP19338",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two-language submission and frozen manuscript preserve the original index, adjacency spectrum ordering with multiplicity, all graph orders n ≥ 4, division by n, supremum and right-hand side. Relabeling a graph as SimpleGraph (Fin n) preserves all of its eigenvalues. The frozen Lean definition uses the fourth characteristic root in descending order and the same real supremum. The question is credited to Vladimir Nikiforov in the 2 February 2015 arXiv version. The later lower and upper bounds are attributed to their respective authors.",
+  "source_digest": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d",
+  "target_id": "proposition"
+}
