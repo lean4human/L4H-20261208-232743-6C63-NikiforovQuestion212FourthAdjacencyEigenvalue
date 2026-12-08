@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232743-6C63-NikiforovQuestion212FourthAdjacencyEigenvalue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c_4$ be the supremum of $\\lambda_4(G)/n$ over all finite simple graphs $G$ on $n\\ge 4$ vertices. Is $c_4=1/4$?",
+          "title": "Nikiforov’s Question 2.12 on the fourth largest adjacency eigenvalue",
+          "value": "Four equal cliques give the limiting ratio $1/4$. The question asks whether a larger normalized fourth adjacency eigenvalue is possible among finite simple graphs."
+        },
+        "zh": {
+          "statement": "令 $c_4$ 为所有有 $n\\ge 4$ 个顶点的有限简单图 $G$ 的 $\\lambda_4(G)/n$ 的上确界。是否有 $c_4=1/4$？",
+          "title": "尼基福罗夫关于图的第四大邻接特征值的问题 2.12",
+          "value": "四个同阶完全图的无交并给出的比值趋于 $1/4$。本题询问有限简单图能否取得更大的归一化第四大邻接特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "arXiv:1502.00359v1, §2.2, Question 2.12, printed and PDF p. 6. Section 2, pp. 3–4, defines λₖ(G) and cₖ.",
+        "path": "README.md",
+        "prior_credit": "Vladimir Nikiforov posed Question 2.12 in 2015. William Linz (2023), Theorem 2, refuted the proposed equality with the lower bound c₄ ≥ (1+√5)/12 > 1/4. Varun Sivashankar, Quanyu Tang, and Tanay Wakhare (2026), Theorem 2.1 at k=4, gave the matching upper bound c₄ ≤ (1+√5)/12 and identified the sharp cases in §5.1.",
+        "revision": "a2d919207eadcb64a559026a5000404018eb9f77",
+        "sha256": "23687dee5161ecf176dc8ce6924ca51cb8d47ce5a01060dc63378d22aba5a14d"
+      },
+      "state": "preparing",
+      "target_digest": "05c76a8da9de6c32f91809ce9571fc7850ded99f25760af9f751f6ae1dec0c2a"
+    }
+  }
 }
